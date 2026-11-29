@@ -328,10 +328,10 @@ export default function Page() {
         </section>
 
         {/* ------------------------------------------------ S-401 */}
-        <section className="sheet" id="s-401" aria-label="Schedules">
+        <section className="sheet" id="s-401" aria-label="Skills">
           <SheetHead
             no="S-401"
-            title="Schedules"
+            title="Skills"
             meta={<>Equipment and approvals</>}
           />
           <div className="sched">
@@ -353,7 +353,7 @@ export default function Page() {
 
             <div>
               <table className="tbl tbl--hover">
-                <caption>Approvals</caption>
+                <caption>Education</caption>
                 <thead>
                   <tr>
                     <th>Authority</th>

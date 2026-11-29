@@ -11,7 +11,7 @@ export const sheets = [
   { id: "e-101", no: "E-101", nav: "Experience" },
   { id: "a-201", no: "A-201", nav: "Client work" },
   { id: "m-301", no: "M-301", nav: "Sighthounds" },
-  { id: "s-401", no: "S-401", nav: "Schedules" },
+  { id: "s-401", no: "S-401", nav: "Skills" },
   { id: "q-501", no: "Q-501", nav: "Contact" },
 ] as const;
 
