@@ -55,62 +55,88 @@ export type Rung = {
   where: string;
   when: string;
   points: string[];
-  /** When one rung covers several employers. */
-  jobs?: { who: string; where: string; what: string }[];
 };
 
 export const rungs: Rung[] = [
   {
     no: "100",
-    contacts: [
-      { label: "Panel build" },
-      { label: "Fault-find" },
-      { label: "Ladder dwgs" },
-    ],
-    coil: { label: "Tech", ref: "101" },
-    role: "Electrical, electronics & controls technician",
-    where: "Five shops · Ventura, Lake and Sonoma counties",
-    when: "2018 to 2022",
-    points: [
-      "Built, diagnosed and repaired control panels and electrical systems.",
-      "Read and drafted line (ladder) diagrams with engineers, on the manufacturing floor and in the field.",
-    ],
-    jobs: [
-      {
-        who: "CPR Cell Phone Repair",
-        where: "Simi Valley, CA",
-        what: "Phone, tablet and computer repair.",
-      },
-      {
-        who: "A Compressor",
-        where: "Simi Valley, CA",
-        what: "Industrial air compressors and pneumatic equipment.",
-      },
-      {
-        who: "IDD Process & Packaging",
-        where: "Moorpark, CA",
-        what: "Control panels for HEBS brewhouses.",
-      },
-      {
-        who: "Refrigeration Technology Inc.",
-        where: "Middletown, CA",
-        what: "Glycol chillers and tank controls for wineries.",
-      },
-      {
-        who: "Duncan Electric",
-        where: "Lakeport, CA",
-        what: "Electrical on custom homes in Sea Ranch and Healdsburg.",
-      },
-    ],
+    contacts: [{ label: "Age 13" }, { label: "Job site" }],
+    coil: { label: "Site", ref: "101" },
+    role: "Construction",
+    where: "Chernoh Excavating · Lower Lake, CA",
+    when: "From age 13",
+    points: ["Started in construction at 13, on an excavation crew."],
   },
   {
     no: "101",
+    contacts: [{ label: "Site", ref: "100" }, { label: "Electronics" }],
+    coil: { label: "Bench", ref: "102" },
+    role: "Electronics repair technician",
+    where: "CPR Cell Phone Repair · Simi Valley, CA",
+    when: "",
+    points: ["Phone, tablet and computer repair."],
+  },
+  {
+    no: "102",
     contacts: [
-      { label: "Tech", ref: "100" },
+      { label: "Bench", ref: "101" },
+      { label: "Pneumatics" },
+      { label: "Hydraulics" },
+    ],
+    coil: { label: "Shop", ref: "103" },
+    role: "Pneumatic & hydraulic technician",
+    where: "A Compressor · Simi Valley, CA",
+    when: "",
+    points: ["Industrial pneumatic and hydraulic work."],
+  },
+  {
+    no: "103",
+    contacts: [
+      { label: "Shop", ref: "102" },
+      { label: "Panel build" },
+      { label: "Ladder dwgs" },
+    ],
+    coil: { label: "Controls", ref: "104" },
+    role: "Controls technician, brewing equipment",
+    where: "IDD Process & Packaging · Moorpark, CA",
+    when: "",
+    points: [
+      "Built HEBS brewhouses and other brewing equipment.",
+      "Built control panels, and read and drafted line (ladder) diagrams with engineers on the manufacturing floor.",
+    ],
+  },
+  {
+    no: "104",
+    contacts: [
+      { label: "Controls", ref: "103" },
+      { label: "Glycol chillers" },
+      { label: "Fault-find" },
+    ],
+    coil: { label: "Field", ref: "105" },
+    role: "Refrigeration controls technician",
+    where: "Refrigeration Technology Inc. · Middletown, CA",
+    when: "",
+    points: [
+      "Built, diagnosed and repaired control panels and electrical systems on winery chillers, in the shop and in the field.",
+    ],
+  },
+  {
+    no: "105",
+    contacts: [{ label: "Field", ref: "104" }, { label: "Custom homes" }],
+    coil: { label: "Wiring", ref: "106" },
+    role: "Electrical, custom homes",
+    where: "Duncan Electric · Lakeport, CA",
+    when: "",
+    points: ["Electrical on custom homes in Sea Ranch and Healdsburg."],
+  },
+  {
+    no: "106",
+    contacts: [
+      { label: "Wiring", ref: "105" },
       { label: "Powerwall 3 cert" },
       { label: "8-person crew" },
     ],
-    coil: { label: "Foreman", ref: "102" },
+    coil: { label: "Foreman", ref: "107" },
     role: "Foreman: electrical, HVAC, solar & battery storage",
     where: "Harmony Air Inc. · Kelseyville, CA",
     when: "Jan 2022 to Oct 2025",
@@ -121,13 +147,13 @@ export const rungs: Rung[] = [
     ],
   },
   {
-    no: "102",
+    no: "107",
     contacts: [
-      { label: "Foreman", ref: "101" },
+      { label: "Foreman", ref: "106" },
       { label: "TypeScript" },
       { label: "6 clients" },
     ],
-    coil: { label: "Dev", ref: "103" },
+    coil: { label: "Dev", ref: "108" },
     role: "Freelance full-stack developer",
     where: "DOGG · own web studio · Northern California",
     when: "Nov 2025 to present",
@@ -138,9 +164,9 @@ export const rungs: Rung[] = [
     ],
   },
   {
-    no: "103",
+    no: "108",
     contacts: [
-      { label: "Dev", ref: "102" },
+      { label: "Dev", ref: "107" },
       { label: "UE5 C++" },
       { label: "Agent harness" },
     ],
