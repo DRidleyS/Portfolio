@@ -792,7 +792,7 @@ a.yl {
 .rung__body {
   border-left: var(--w-object) solid var(--ink);
   border-right: var(--w-object) solid var(--ink);
-  padding: 0 0 54px;
+  padding: 0 0 40px;
 }
 .rung:last-child .rung__body {
   padding-bottom: 22px;
@@ -1782,38 +1782,6 @@ html::-webkit-scrollbar {
   display: none;
 }
 
-/* five employers under one rung */
-.jobs {
-  margin-top: 16px;
-  border-top: var(--w-medium) solid var(--ink);
-  max-width: 40em;
-}
-.jobs > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 4px 18px;
-  padding: 8px 0 7px;
-  border-bottom: var(--w-hair) solid var(--ink-3);
-}
-.jobs dt {
-  font-family: var(--f-plate);
-  font-weight: 600;
-  font-size: 17.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
-}
-.jobs dt .tag {
-  display: block;
-  font-weight: 400;
-  color: var(--ink-2);
-  margin-top: 3px;
-}
-.jobs dd {
-  font-size: 15.5px;
-  line-height: 1.35;
-}
-
 .rfi__field textarea {
   resize: none;
 }
@@ -1858,8 +1826,5 @@ button {
   }
   .tb__cell--sheet {
     border-right: 0;
-  }
-  .jobs > div {
-    grid-template-columns: 1fr;
   }
 }

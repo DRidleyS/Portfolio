@@ -69,8 +69,12 @@ export default function Ladder() {
                 <div>
                   <h3 className="rung__role">{r.role}</h3>
                   <p className="rung__where tag">
-                    {r.when}
-                    <br />
+                    {r.when && (
+                      <>
+                        {r.when}
+                        <br />
+                      </>
+                    )}
                     {r.where}
                   </p>
                 </div>
@@ -80,19 +84,6 @@ export default function Ladder() {
                       <li key={p}>{p}</li>
                     ))}
                   </ul>
-                  {r.jobs && (
-                    <dl className="jobs">
-                      {r.jobs.map((j) => (
-                        <div key={j.who}>
-                          <dt>
-                            {j.who}
-                            <span className="tag">{j.where}</span>
-                          </dt>
-                          <dd>{j.what}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
                 </div>
               </div>
             </div>
