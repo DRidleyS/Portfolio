@@ -1660,3 +1660,206 @@ a.yl {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Revision B: icons, markup pencil, scroll marker
+   ------------------------------------------------------------------ */
+
+.ico {
+  display: inline-block;
+  vertical-align: -0.14em;
+  margin-right: 0.38em;
+  flex: none;
+}
+.ico--after {
+  margin-right: 0;
+  margin-left: 0.3em;
+}
+.dim svg {
+  vertical-align: -1.5px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* native scrollbar off; .frame__thumb takes over */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+.frame__scroll {
+  position: absolute;
+  top: calc(var(--frame) + var(--w-object));
+  bottom: calc(var(--frame) + var(--w-object));
+  left: 0;
+  width: calc(var(--frame) + var(--w-object) + 6px);
+  pointer-events: auto;
+  touch-action: none;
+}
+.frame__thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 9px;
+  background: var(--red);
+  will-change: transform;
+}
+
+/* the pencil */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  a,
+  button,
+  label {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 25l2.2-7.4L19.4 3.4l5.2 5.2L10.4 22.8z%22 fill=%22%23eceee9%22 stroke=%22%2314171c%22 stroke-width=%221.6%22 stroke-linejoin=%22miter%22/%3E%3Cpath d=%22M3 25l2.2-7.4 5.2 5.2z%22 fill=%22%23d3261c%22 stroke=%22%2314171c%22 stroke-width=%221.6%22 stroke-linejoin=%22miter%22/%3E%3Cpath d=%22M16.6 6.2l5.2 5.2%22 stroke=%22%2314171c%22 stroke-width=%221.6%22/%3E%3C/svg%3E")
+        3 25,
+      crosshair;
+  }
+  input,
+  textarea {
+    cursor: text;
+  }
+  .frame__scroll {
+    cursor: ns-resize;
+  }
+}
+.markup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+.markup path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.set {
+  position: relative;
+}
+.is-marking,
+.is-marking * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.markup-touch .set {
+  touch-action: none;
+}
+
+.tb__clear {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.tb__clear:disabled {
+  color: var(--ink-2);
+}
+.tb__clear:not(:disabled):hover {
+  background: var(--hl);
+}
+.tb__pencil {
+  display: none;
+}
+
+/* five employers under one rung */
+.jobs {
+  margin-top: 16px;
+  border-top: var(--w-medium) solid var(--ink);
+  max-width: 40em;
+}
+.jobs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 4px 18px;
+  padding: 8px 0 7px;
+  border-bottom: var(--w-hair) solid var(--ink-3);
+}
+.jobs dt {
+  font-family: var(--f-plate);
+  font-weight: 600;
+  font-size: 17.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+.jobs dt .tag {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+.jobs dd {
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+.rfi__field textarea {
+  resize: none;
+}
+input,
+textarea,
+button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (max-width: 860px) {
+  .frame__scroll {
+    top: var(--frame);
+    bottom: calc(var(--frame) + var(--tbh));
+    width: calc(var(--frame) + 2px);
+    pointer-events: none;
+  }
+  .frame__thumb {
+    right: 0;
+    width: 5px;
+  }
+  .tb__menu {
+    padding: 0 15px;
+  }
+  .tb__pencil {
+    display: grid;
+    place-items: center;
+    appearance: none;
+    border: 0;
+    border-left: var(--w-medium) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 13px;
+    order: 8;
+  }
+  .tb__pencil[aria-pressed="true"] {
+    background: var(--hl);
+  }
+  .tb__erase {
+    order: 7;
+    color: var(--red);
+  }
+  .tb__cell--sheet {
+    border-right: 0;
+  }
+  .jobs > div {
+    grid-template-columns: 1fr;
+  }
+}

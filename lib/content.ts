@@ -17,8 +17,8 @@ export const sheets = [
 
 export const generalNotes = [
   "Whatever, wherever, whenever, I don't stop building.",
-  "Seven years in the field first: control panels, winery chillers, custom builds solar and battery storage.",
-  "Software professionally since 2025. Six client sites in production and a multiplayer game in beta.",
+  "Seven years in the field first: control panels, winery chillers, custom homes, solar and battery storage.",
+  "Software professionally since 2025. Six client sites in production and a multiplayer game in alpha.",
   "Drawings are as-built.",
 ];
 
@@ -55,6 +55,8 @@ export type Rung = {
   where: string;
   when: string;
   points: string[];
+  /** When one rung covers several employers. */
+  jobs?: { who: string; where: string; what: string }[];
 };
 
 export const rungs: Rung[] = [
@@ -66,14 +68,39 @@ export const rungs: Rung[] = [
       { label: "Ladder dwgs" },
     ],
     coil: { label: "Tech", ref: "101" },
-    role: "Electrical & controls technician",
-    where:
-      "Refrigeration Technology Inc. · IDD Process & Packaging · A Compressor · Duncan Electric · CPR",
+    role: "Electrical, electronics & controls technician",
+    where: "Five shops · Ventura, Lake and Sonoma counties",
     when: "2018 to 2022",
     points: [
-      "Built, diagnosed and repaired control panels and electrical systems on winery chillers, HEBS brewhouses, hydraulic and pneumatic equipment and custom homes.",
+      "Built, diagnosed and repaired control panels and electrical systems.",
       "Read and drafted line (ladder) diagrams with engineers, on the manufacturing floor and in the field.",
-      "Consumer electronics repair.",
+    ],
+    jobs: [
+      {
+        who: "CPR Cell Phone Repair",
+        where: "Simi Valley, CA",
+        what: "Phone, tablet and computer repair.",
+      },
+      {
+        who: "A Compressor",
+        where: "Simi Valley, CA",
+        what: "Industrial air compressors and pneumatic equipment.",
+      },
+      {
+        who: "IDD Process & Packaging",
+        where: "Moorpark, CA",
+        what: "Control panels for HEBS brewhouses.",
+      },
+      {
+        who: "Refrigeration Technology Inc.",
+        where: "Middletown, CA",
+        what: "Glycol chillers and tank controls for wineries.",
+      },
+      {
+        who: "Duncan Electric",
+        where: "Lakeport, CA",
+        what: "Electrical on custom homes in Sea Ranch and Healdsburg.",
+      },
     ],
   },
   {
@@ -105,8 +132,8 @@ export const rungs: Rung[] = [
     where: "DOGG · own web studio · Northern California",
     when: "Nov 2025 to present",
     points: [
-      "Six sites designed, built and kept running for real businesses: a tattoo studio, a law firm, a contractor, an acupuncturist, and a 3D-capture photographer.",
-      "Same job as running a crew: find out what the client actually needs, scope it, build it, be the one who answers the phone afterwards.",
+      "Six sites designed, built and kept running: a tattoo studio, a law firm, a contractor, an acupuncturist, and a 3D-capture photographer.",
+      "Scoping, design, build, hosting and support.",
       "Details on sheet A-201.",
     ],
   },
@@ -117,7 +144,7 @@ export const rungs: Rung[] = [
       { label: "UE5 C++" },
       { label: "Agent harness" },
     ],
-    coil: { label: "Beta", ref: "M-301" },
+    coil: { label: "Alpha", ref: "M-301" },
     role: "Solo developer, Sighthounds",
     where: "Unreal Engine 5 multiplayer mech shooter",
     when: "Jul 2026 to present",
@@ -151,12 +178,12 @@ export const clientWork: Detail[] = [
     sheet: "A-201",
     title: "Starlet Tattoos",
     kind: "Booking funnel and private admin portal",
-    what: "A tattoo studio's whole front desk: gallery, a multi-step booking intake with photo ID upload and e-signature, and an admin portal the owner runs herself.",
+    what: "Gallery, a multi-step booking intake with photo ID upload and e-signature, and an admin portal the owner runs herself.",
     notes: [
       "Consent form generated server-side as a PDF with the client's captured signature and initials, then emailed to the studio.",
       "Intake is rate-limited per IP before the body is parsed. Every upload is re-encoded with sharp and stored in a private bucket behind one-hour signed URLs.",
-      "iPhone .mov clips rendered black in Chrome, so uploads are remuxed to MP4 by rewriting the ftyp box in place at the same byte length. No re-encode.",
-      "Marking a booking complete schedules a healing check-in email 14 days out, with no cron job. It cancels itself if the status changes.",
+      "iPhone .mov clips rendered black in Chrome, so uploads are remuxed to MP4 without re-encoding, by rewriting the ftyp box in place.",
+      "Marking a booking complete schedules a healing check-in email 14 days out, with no cron job, and cancels it if the status changes.",
     ],
     stack: "Next.js 16 · Supabase · next-auth · Resend · pdf-lib · sharp",
     url: "https://starlettattoos.ink",
@@ -173,11 +200,11 @@ export const clientWork: Detail[] = [
     sheet: "A-201",
     title: "eCapture Studios",
     kind: "Walkable 3D hub for Matterport tours",
-    what: "A first-person space station in the browser. Walk the rotunda, pick one of five doors, and it opens into a real Matterport tour the client shot.",
+    what: "A first-person space station in the browser. Walk the rotunda, pick one of five doors, and it opens a Matterport tour the client shot.",
     notes: [
-      "Hand-rolled collision. Ground, spiral ramp and balcony are analytic functions of polar angle, not a physics engine.",
-      "The nebula sky, debris field and station hum are all procedural. No skybox files, no audio files.",
-      "Selective HDR bloom so only emissive door strips glow. The frame loop allocates nothing.",
+      "Hand-rolled collision: ground, spiral ramp and balcony are analytic functions of polar angle, with no physics engine.",
+      "Nebula sky, debris field and station hum are generated procedurally, with no skybox or audio files.",
+      "Selective HDR bloom so only the emissive door strips glow, and a render loop with no per-frame allocation.",
       "Dual virtual joysticks on phones, and a booking funnel that hands off to Cal.com.",
     ],
     stack: "Vite · React Three Fiber · three.js · zustand · Cal.com",
@@ -199,8 +226,8 @@ export const clientWork: Detail[] = [
     notes: [
       "Switches to a dark night docket from 7pm to 7am by the visitor's clock, with no flash on load.",
       "Wrote a chroma-key script to cut the attorneys out of a green-screen shoot: brightness-independent matte, spill suppression, feathered edge.",
-      "Google reviews pulled live and revalidated daily, with a fallback so a dead API never breaks the build.",
-      "Callback intake with a honeypot field that tells bots they succeeded.",
+      "Google reviews pulled live and revalidated daily, with a fallback if the API is down.",
+      "Callback intake form with a honeypot field for bots.",
     ],
     stack: "Next.js 16 · hand-written CSS · EmailJS · sharp",
     url: "https://carterattorneys.com",
@@ -217,10 +244,10 @@ export const clientWork: Detail[] = [
     sheet: "A-201",
     title: "Check Me Out Construction",
     kind: "Contractor site with owner-run gallery",
-    what: "A family general contractor in Santa Clarita. The owner signs in and manages his own project photos, before-and-afters and social links without calling me.",
+    what: "A family general contractor in Santa Clarita. The owner signs in and manages his own project photos, before-and-afters and social links.",
     notes: [
-      "Hero is a 64-frame sequence scrubbed on a canvas by scroll. Frames load through a small pool so a phone never opens 64 connections at once.",
-      "Admin is gated twice: a Clerk sign-in and an email allowlist. Auth only runs on admin routes, so the public site pays nothing for it.",
+      "Hero is a 64-frame sequence scrubbed on a canvas by scroll. Frames load through a small pool, so a phone doesn't open 64 connections at once.",
+      "Admin is gated twice: a Clerk sign-in and an email allowlist. Auth only runs on admin routes, so public pages skip it.",
       "Supabase row-level security is public-read only. Every write goes through a server action.",
     ],
     stack: "Next.js 16 · Supabase · Clerk · Tailwind",
@@ -238,9 +265,9 @@ export const clientWork: Detail[] = [
     sheet: "A-201",
     title: "Ruth Richards, L.Ac.",
     kind: "One-page practice site",
-    what: "A Chinese-medicine practitioner in Lower Lake. One calm page, three dependencies, and an ink-brush ensō that draws itself in.",
+    what: "A one-page site for a Chinese-medicine practitioner in Lower Lake, with an ink-brush ensō that draws in on load.",
     notes: [
-      "Phone and email sit behind a small human check, which keeps scrapers and casual bots off a solo practitioner's line.",
+      "Phone and email sit behind a small human check, to keep scrapers off them.",
       "The ensō is an SVG mask animated with SMIL, chosen over CSS so first paint behaves the same in every browser.",
     ],
     stack: "Next.js 16 · Tailwind",
@@ -260,7 +287,7 @@ export const clientWork: Detail[] = [
     kind: "My own web studio",
     what: "Dedicated Operations Governance Group. Flat monthly site plans for small businesses in Northern California, with a free audit booked through Cal.com.",
     notes: [
-      "Three published tiers, $99 to $799 a month. No quotes, no hourly surprises.",
+      "Three published tiers, $99 to $799 a month.",
       "Pointer-lit grid hero done with two CSS variables and a mask, so the lighting runs on the GPU.",
     ],
     stack: "Next.js 16 · Motion · Cal.com",
@@ -279,16 +306,16 @@ export const sighthounds = {
     { v: "2,200+", l: "commits in five months" },
   ],
   notes: [
-    "Flight is a custom, network-predicted movement component, so a mech at boost speed feels the same on a client as it does on the server.",
-    "Dedicated headless servers with Epic Online Services matchmaking, validated across 22 playtests with real players.",
-    "CI/CD pipeline with feature flags, so unfinished systems ship dark and playtest builds stay stable.",
+    "Flight is a custom, network-predicted movement component, so high-speed flight stays smooth under latency.",
+    "Dedicated headless servers with Epic Online Services matchmaking, validated across 22 playtests.",
+    "CI/CD pipeline with feature flags, so unfinished systems stay switched off in playtest builds.",
   ],
   stack:
     "Unreal Engine 5 · C++ · Gameplay Ability System · Epic Online Services",
 };
 
 export const harness = {
-  what: "Long agent sessions forget things and declare victory early. This is the rig I built so they can't: a phase board the agent has to keep true, and project memory that survives context compaction.",
+  what: "A phase board and gated project memory for long autonomous Claude Code sessions. Work survives context compaction, and a phase can't be marked done early.",
   notes: [
     "One state file holds the phase board. A stop hook parses it, so a session can't end with a phase half-claimed.",
     "Compaction is gated. It doesn't proceed until the preservation notes contain what the next context needs.",

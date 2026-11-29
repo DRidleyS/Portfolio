@@ -74,11 +74,26 @@ export default function Ladder() {
                     {r.where}
                   </p>
                 </div>
-                <ul>
-                  {r.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+                <div>
+                  <ul>
+                    {r.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  {r.jobs && (
+                    <dl className="jobs">
+                      {r.jobs.map((j) => (
+                        <div key={j.who}>
+                          <dt>
+                            {j.who}
+                            <span className="tag">{j.where}</span>
+                          </dt>
+                          <dd>{j.what}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </div>
               </div>
             </div>
           </li>
@@ -86,15 +101,12 @@ export default function Ladder() {
       </ol>
       <div className="legend tag" aria-hidden>
         <div>
-          <span className="contact__sym" /> Contact: what had to be true
+          <span className="contact__sym" /> Contact
         </div>
         <div>
-          <span className="coil__sym" /> Coil: what it switched on
+          <span className="coil__sym" /> Coil
         </div>
-        <div>(101) Cross-reference to the rung it feeds</div>
-        <div>
-          <span className="swatch" /> Verified
-        </div>
+        <div>(101) Cross-reference</div>
       </div>
     </div>
   );

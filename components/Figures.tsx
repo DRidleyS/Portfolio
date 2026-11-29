@@ -25,10 +25,7 @@ export function PhaseBoard() {
           </li>
         ))}
       </ol>
-      <p className="tag dimtext">
-        format is load-bearing, a hook
-        parses it
-      </p>
+      <p className="tag dimtext">format is load-bearing, a hook parses it</p>
     </figure>
   );
 }
