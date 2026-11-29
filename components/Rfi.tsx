@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
+import { Send } from "lucide-react";
+import { ico } from "@/components/Ext";
 
 const SERVICE_ID = "service_u7s21h9";
 const TEMPLATE_ID = "template_xqjtocw";
@@ -115,6 +117,7 @@ export default function Rfi({ rfiNo }: { rfiNo: string }) {
         </span>
         <button className="btn" type="submit" disabled={status === "sending"}>
           Transmit
+          <Send {...ico} className="ico ico--after" />
         </button>
       </div>
     </form>

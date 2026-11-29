@@ -2,7 +2,10 @@ import Image from "next/image";
 import Frame from "@/components/Frame";
 import Ladder from "@/components/Ladder";
 import Rfi from "@/components/Rfi";
+import { ArrowDown, ArrowRight, FileText, Send } from "lucide-react";
 import Email from "@/components/Email";
+import Ext, { ico } from "@/components/Ext";
+import Markup from "@/components/Markup";
 import { PartDrawing, PhaseBoard } from "@/components/Figures";
 import {
   approvals,
@@ -111,9 +114,9 @@ function DetailBlock({
             <span />
           )}
           {d.url && (
-            <a className="detail__link yl" href={d.url} rel="noopener">
-              {d.urlLabel} ↗
-            </a>
+            <Ext className="detail__link yl" href={d.url} arrow>
+              {d.urlLabel}
+            </Ext>
           )}
         </footer>
       </div>
@@ -142,7 +145,10 @@ export default function Page() {
               <span>Dorian</span>
               <span>Ridley-Smith</span>
             </h1>
-            <Dim ext>Wire → CAD → code · 2018 to present</Dim>
+            <Dim ext>
+              Wire <ArrowRight {...ico} size={12} /> CAD{" "}
+              <ArrowRight {...ico} size={12} /> code · 2018 to present
+            </Dim>
           </div>
 
           <div className="cover__body">
@@ -152,18 +158,22 @@ export default function Page() {
                 <span className="hand">says nothing. see below</span>
               </p>
               <p className="lede">
-                I spent seven years wiring control panels and almost four of them running solar and
-                battery crews as the foreman. Now I build interactive software for businesses,
-                and a multiplayer Unreal Engine 5 game for skits and wiggles.
+                I spent seven years wiring control panels and almost four of
+                them running solar and battery crews as the foreman. Now I build
+                interactive software for businesses, and a multiplayer Unreal
+                Engine 5 game for skits and wiggles.
               </p>
               <div className="cover__cta" style={{ marginTop: 30 }}>
                 <a className="yl" href="#a-201">
+                  <ArrowDown {...ico} className="ico" />
                   See the work
                 </a>
-                <a className="yl" href={links.resume}>
+                <Ext className="yl" href={links.resume}>
+                  <FileText {...ico} className="ico" />
                   Résumé (PDF)
-                </a>
+                </Ext>
                 <a className="yl" href="#q-501">
+                  <Send {...ico} className="ico" />
                   Send an RFI
                 </a>
               </div>
@@ -221,11 +231,6 @@ export default function Page() {
               </>
             }
           />
-          <p className="lede">
-            I used to read and draft these for a living. Each rung is a job. The
-            coil at the end of one rung is the first contact on the next,
-            because none of it would have switched on without the one before.
-          </p>
           <Ladder />
         </section>
 
@@ -256,7 +261,7 @@ export default function Page() {
               <>
                 Unreal Engine 5 · C++
                 <br />
-                In beta since 2026
+                In alpha since 2026
               </>
             }
           />
@@ -271,9 +276,6 @@ export default function Page() {
                   </div>
                 ))}
               </div>
-              <p className="hand margin-note">
-                one developer. count the commits.
-              </p>
             </div>
             <div>
               <header className="detail__head">
@@ -330,13 +332,7 @@ export default function Page() {
           <SheetHead
             no="S-401"
             title="Schedules"
-            meta={
-              <>
-                Equipment and approvals
-                <br />
-                Nothing listed that hasn&rsquo;t shipped
-              </>
-            }
+            meta={<>Equipment and approvals</>}
           />
           <div className="sched">
             <table className="tbl tbl--hover">
@@ -384,7 +380,7 @@ export default function Page() {
                   />
                 </div>
                 <figcaption className="tag dimtext">
-                  Fig. 1 · Field conditions, off the clock
+                  Fig. 1 · Garage, off the clock
                 </figcaption>
                 <p className="hand">the EFI cert, in practice</p>
               </figure>
@@ -408,32 +404,29 @@ export default function Page() {
           <div className="rfi">
             <Rfi rfiNo={rfiNo} />
             <div>
-              <p className="lede" style={{ marginBottom: 26 }}>
-                On a job site, an RFI is how you ask the question before you
-                build the wrong thing. Ask me one.
-              </p>
               <div className="direct">
                 <Email />
-                <a href={links.github} rel="noopener">
+                <Ext href={links.github}>
                   <span className="tag dimtext">GitHub</span>
                   <b>github.com/dridleys</b>
-                </a>
-                <a href={links.linkedin} rel="noopener">
+                </Ext>
+                <Ext href={links.linkedin}>
                   <span className="tag dimtext">LinkedIn</span>
                   <b>in/DorianRidley-Smith</b>
-                </a>
-                <a href={links.resume}>
+                </Ext>
+                <Ext href={links.resume}>
                   <span className="tag dimtext">Résumé</span>
                   <b>One page, PDF</b>
-                </a>
+                </Ext>
               </div>
             </div>
           </div>
           <footer className="endmark tag">
             <span>End of set</span>
-            <span>Drawn, checked and built by D. Ridley-Smith</span>
+            <span>D. Ridley-Smith</span>
           </footer>
         </section>
+        <Markup />
       </main>
     </>
   );
