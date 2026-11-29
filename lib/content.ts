@@ -10,7 +10,7 @@ export const sheets = [
   { id: "g-001", no: "G-001", nav: "Cover" },
   { id: "e-101", no: "E-101", nav: "Experience" },
   { id: "a-201", no: "A-201", nav: "Client work" },
-  { id: "m-301", no: "M-301", nav: "Sighthounds" },
+  { id: "m-301", no: "M-301", nav: "Personal" },
   { id: "s-401", no: "S-401", nav: "Skills" },
   { id: "q-501", no: "Q-501", nav: "Contact" },
 ] as const;
@@ -18,7 +18,7 @@ export const sheets = [
 export const generalNotes = [
   "Whatever, wherever, whenever, I don't stop building.",
   "Seven years in the field first: control panels, winery chillers, custom homes, solar and battery storage.",
-  "Software professionally since 2025. Six client sites in production and a multiplayer game in alpha.",
+  "Software professionally since 2025. Five client sites in production and a multiplayer game in alpha.",
   "Drawings are as-built.",
 ];
 
@@ -174,14 +174,14 @@ export const rungs: Rung[] = [
     contacts: [
       { label: "Foreman", ref: "106" },
       { label: "TypeScript" },
-      { label: "6 clients" },
+      { label: "5 clients" },
     ],
     coil: { label: "Dev", ref: "108" },
     role: "Freelance full-stack developer",
     where: "DOGG · own web studio · Northern California",
     when: "Nov 2025 to present",
     points: [
-      "Six sites designed, built and kept running: a tattoo studio, a law firm, a contractor, an acupuncturist, and a 3D-capture photographer.",
+      "Five client sites designed, built and kept running: a tattoo studio, a law firm, a contractor, an acupuncturist, and a 3D-capture photographer.",
       "Scoping, design, build, hosting and support.",
       "Details on sheet A-201.",
     ],
@@ -329,9 +329,14 @@ export const clientWork: Detail[] = [
       h: 1000,
     },
   },
+];
+
+/* ---------- M-301 ---------- */
+
+export const ownSites: Detail[] = [
   {
-    n: "6",
-    sheet: "A-201",
+    n: "3",
+    sheet: "M-301",
     title: "DOGG",
     kind: "My own web studio",
     what: "Dedicated Operations Governance Group. Flat monthly site plans for small businesses in Northern California, with a free audit booked through Cal.com.",
@@ -349,9 +354,28 @@ export const clientWork: Detail[] = [
       h: 1000,
     },
   },
+  {
+    n: "4",
+    sheet: "M-301",
+    title: "DS Auto Care",
+    kind: "My auto styling business · retired",
+    what: "The site for the detailing and auto care business I used to run. Customers built their own quote, and I worked the jobs from an admin inbox.",
+    notes: [
+      "Quote builder: pick a vehicle type and services, get a total, submit the job.",
+      "Admin inbox to accept, complete and clear submissions, with email notification on each new one.",
+      "Customer testimonials submitted through the site and published to a reviews page.",
+    ],
+    stack: "Python · Flask · SQLite · Flask-Mail",
+    url: "https://github.com/DRidleyS/portfo",
+    urlLabel: "Source on GitHub",
+    img: {
+      src: "/work/dsautocare.webp",
+      alt: "DS Auto Care quote builder",
+      w: 1600,
+      h: 975,
+    },
+  },
 ];
-
-/* ---------- M-301 ---------- */
 
 export const sighthounds = {
   what: "A 12-player flying-mech combat game, built solo in Unreal Engine 5 and C++. Full 3D flight over a city, pilots who can eject, and objectives down at street level.",

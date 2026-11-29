@@ -14,6 +14,7 @@ import {
   equipment,
   generalNotes,
   harness,
+  ownSites,
   links,
   revisions,
   sighthounds,
@@ -253,17 +254,11 @@ export default function Page() {
         </section>
 
         {/* ------------------------------------------------ M-301 */}
-        <section className="sheet" id="m-301" aria-label="Sighthounds">
+        <section className="sheet" id="m-301" aria-label="Personal projects">
           <SheetHead
             no="M-301"
-            title="Sighthounds"
-            meta={
-              <>
-                Unreal Engine 5 · C++
-                <br />
-                In alpha since 2026
-              </>
-            }
+            title="Personal projects"
+            meta={<>Details 1 to {ownSites.length + 3}</>}
           />
 
           <article className="detail">
@@ -281,8 +276,10 @@ export default function Page() {
               <header className="detail__head">
                 <Bubble n="1" sheet="M-301" />
                 <div>
-                  <h3 className="detail__title">The game</h3>
-                  <p className="detail__kind tag">Multiplayer mech shooter</p>
+                  <h3 className="detail__title">Sighthounds</h3>
+                  <p className="detail__kind tag">
+                    Multiplayer mech shooter · in alpha since 2026
+                  </p>
                 </div>
               </header>
               <p className="detail__what">{sighthounds.what}</p>
@@ -311,10 +308,15 @@ export default function Page() {
             }}
           />
 
+          {ownSites.map((d, i) => (
+            <DetailBlock key={d.title} d={d} flip={i % 2 === 1} />
+          ))}
+
           <DetailBlock
+            flip
             fig={<PartDrawing />}
             d={{
-              n: "3",
+              n: "5",
               sheet: "M-301",
               title: "Dorian Designs",
               kind: "CAD and print studio · launching Dec 2026",

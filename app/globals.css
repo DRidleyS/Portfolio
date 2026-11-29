@@ -1828,3 +1828,46 @@ button {
     border-right: 0;
   }
 }
+
+/* sheet index never shows a native scrollbar; on short screens the title
+   block tightens up instead */
+.tb__index {
+  scrollbar-width: none;
+}
+.tb__index::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 861px) and (max-height: 780px) {
+  .tb__cell {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  .tb__cell.tb__grid {
+    padding: 0;
+  }
+  .tb__name {
+    font-size: 23px;
+  }
+  .tb__sub {
+    margin-top: 5px;
+    font-size: 12.5px;
+  }
+  .tb__index a {
+    padding: 3px 0 2px;
+  }
+  .tb__index .ti {
+    font-size: 15px;
+  }
+  .tb__sheetno {
+    font-size: 42px;
+  }
+  .tb__sheet {
+    gap: 6px;
+  }
+}
+@media (min-width: 861px) and (max-height: 640px) {
+  .tb__cell--links,
+  .tb__sub {
+    display: none;
+  }
+}
