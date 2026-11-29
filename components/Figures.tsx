@@ -6,10 +6,10 @@ const board = [
     "A1",
     "Harness ported. Every gate verified in the failing direction.",
   ],
-  ["complete", "A2", "Recon: four read-only agents, 43 file:line findings."],
-  ["complete", "B4", "Booking form limits, tested in both directions."],
-  ["complete", "C1", "Rate limiter added. Watched it fire."],
-  ["complete", "D1", "First push to production, verified live."],
+  ["complete", "Ao3b", "Task: Build feature Ao9c."],
+  ["complete", "Ba4c", "Task: Test An5c feature idempotency."],
+  ["complete", "Cm1a", "An3b Rate limiter added. Watched it fire."],
+  ["complete", "Dl1b", "First push to production, verified live."],
 ] as const;
 
 export function PhaseBoard() {
@@ -26,7 +26,7 @@ export function PhaseBoard() {
         ))}
       </ol>
       <p className="tag dimtext">
-        starlet-tattoos / docs / PHASELOG.md · format is load-bearing, a hook
+        format is load-bearing, a hook
         parses it
       </p>
     </figure>

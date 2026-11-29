@@ -148,14 +148,13 @@ export default function Page() {
           <div className="cover__body">
             <div>
               <p className="struck">
-                <s>Performance-driven software engineer</s>
+                <s>Born to build</s>
                 <span className="hand">says nothing. see below</span>
               </p>
               <p className="lede">
-                I spent seven years wiring control panels and running solar and
-                battery crews, nearly four of them as foreman. Now I build
-                full-stack web apps, a multiplayer Unreal Engine 5 game, and the
-                AI agent harness behind both.
+                I spent seven years wiring control panels and almost four of them running solar and
+                battery crews as the foreman. Now I build interactive software for businesses,
+                and a multiplayer Unreal Engine 5 game for skits and wiggles.
               </p>
               <div className="cover__cta" style={{ marginTop: 30 }}>
                 <a className="yl" href="#a-201">

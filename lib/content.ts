@@ -16,17 +16,17 @@ export const sheets = [
 ] as const;
 
 export const generalNotes = [
-  "Everything on these sheets was built, not rendered. Links go to the live thing.",
-  "Seven years in the field first: control panels, winery chillers, solar and battery storage.",
-  "Software since 2025. Six client sites in production and a multiplayer game in beta.",
-  "Drawings are as-built. Red is my own markup. Yellow means checked.",
+  "Whatever, wherever, whenever, I don't stop building.",
+  "Seven years in the field first: control panels, winery chillers, custom builds solar and battery storage.",
+  "Software professionally since 2025. Six client sites in production and a multiplayer game in beta.",
+  "Drawings are as-built.",
 ];
 
 export const revisions = [
   {
     rev: "A",
     date: "2018",
-    note: "Issued for field. Electrical and controls technician.",
+    note: "Electrical, electronics, and controls technician.",
   },
   {
     rev: "B",
@@ -41,7 +41,7 @@ export const revisions = [
   {
     rev: "D",
     date: "2026",
-    note: "Sighthounds enters beta. Agent harness in daily use.",
+    note: "Sighthounds enters alpha. Custom agent harness in daily use.",
   },
 ];
 
@@ -72,8 +72,8 @@ export const rungs: Rung[] = [
     when: "2018 to 2022",
     points: [
       "Built, diagnosed and repaired control panels and electrical systems on winery chillers, HEBS brewhouses, hydraulic and pneumatic equipment and custom homes.",
-      "Read and drafted line (ladder) diagrams with engineers, on the manufacturing floor and in the field. This sheet is drawn the same way.",
-      "Consumer electronics repair on the side.",
+      "Read and drafted line (ladder) diagrams with engineers, on the manufacturing floor and in the field.",
+      "Consumer electronics repair.",
     ],
   },
   {
@@ -105,7 +105,7 @@ export const rungs: Rung[] = [
     where: "DOGG · own web studio · Northern California",
     when: "Nov 2025 to present",
     points: [
-      "Six sites designed, built and kept running for real businesses: a tattoo studio, a law firm, a contractor, an acupuncturist, a 3D-capture photographer and the studio itself.",
+      "Six sites designed, built and kept running for real businesses: a tattoo studio, a law firm, a contractor, an acupuncturist, and a 3D-capture photographer.",
       "Same job as running a crew: find out what the client actually needs, scope it, build it, be the one who answers the phone afterwards.",
       "Details on sheet A-201.",
     ],
@@ -123,7 +123,7 @@ export const rungs: Rung[] = [
     when: "Jul 2026 to present",
     points: [
       "A 12-player flying-mech combat game in C++, with dedicated servers and Epic Online Services matchmaking.",
-      "Built alongside the Claude Code phase-loop harness that keeps long agent sessions honest. 2,200+ commits in five months.",
+      "Built a custom agent phase-loop harness that keeps long autonomous sessions from a slow descent into madness. 2,200+ commits in five months.",
       "Details on sheet M-301.",
     ],
   },
@@ -197,7 +197,7 @@ export const clientWork: Detail[] = [
     kind: "Criminal-defense firm site",
     what: "A mother-and-daughter defense firm in Lakeport, designed as a court file: caption headings, docket stamps, and a redaction bar that wipes away to reveal the word expunged.",
     notes: [
-      "Switches to a dark night docket from 7pm to 7am by the visitor's clock, with no flash on load. A manual choice always wins.",
+      "Switches to a dark night docket from 7pm to 7am by the visitor's clock, with no flash on load.",
       "Wrote a chroma-key script to cut the attorneys out of a green-screen shoot: brightness-independent matte, spill suppression, feathered edge.",
       "Google reviews pulled live and revalidated daily, with a fallback so a dead API never breaks the build.",
       "Callback intake with a honeypot field that tells bots they succeeded.",
@@ -282,7 +282,6 @@ export const sighthounds = {
     "Flight is a custom, network-predicted movement component, so a mech at boost speed feels the same on a client as it does on the server.",
     "Dedicated headless servers with Epic Online Services matchmaking, validated across 22 playtests with real players.",
     "CI/CD pipeline with feature flags, so unfinished systems ship dark and playtest builds stay stable.",
-    "Renamed from its working title when the name turned out to be taken on Steam. The codebase still answers to the old one.",
   ],
   stack:
     "Unreal Engine 5 · C++ · Gameplay Ability System · Epic Online Services",
@@ -293,8 +292,8 @@ export const harness = {
   notes: [
     "One state file holds the phase board. A stop hook parses it, so a session can't end with a phase half-claimed.",
     "Compaction is gated. It doesn't proceed until the preservation notes contain what the next context needs.",
-    "Every gate was tested in the failing direction first. A check that has never failed hasn't been checked.",
-    "Build and lint run through wrappers that print one unambiguous RESULT line. The same harness runs on the client sites.",
+    "Every gate was deployed, tested, and iterated on. A feature that has never failed hasn't been checked.",
+    "Build and lint run through wrappers that print one unambiguous RESULT line. The same harness has been repurposed for many projects.",
   ],
   stack: "Claude Code · hooks · PowerShell · multi-agent audits",
 };
