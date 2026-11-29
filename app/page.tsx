@@ -227,7 +227,7 @@ export default function Page() {
               <>
                 Ladder diagram
                 <br />
-                Read left to right, top to bottom
+                Newest first
               </>
             }
           />

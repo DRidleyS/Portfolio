@@ -64,9 +64,9 @@ export const rungs: Rung[] = [
     coil: { label: "Site", ref: "101" },
     role: "Laborer",
     where: "Chernoh Excavating · Lower Lake, CA",
-    when: "2018 to 2019",
+    when: "2016 to 2019",
     points: [
-      "Underground utility work on commercial and municipal job sites. First construction job, started at 13.",
+      "Underground utility work on commercial and municipal job sites.",
       "Ran a Ditch Witch to trench and expose utility lines, and helped replace pipe beneath large intersections.",
     ],
   },
@@ -94,12 +94,13 @@ export const rungs: Rung[] = [
       { label: "Hydraulics" },
     ],
     coil: { label: "Service", ref: "103" },
-    role: "Sales and service specialist",
+    role: "Field service technician & sales rep",
     where: "A Compressor · Simi Valley, CA",
     when: "2020 to 2021",
     points: [
-      "Industrial pneumatic and hydraulic sales and service.",
-      "On-site electrical and mechanical troubleshooting for shops whose production had stopped: dry cleaners, painters, a supplement factory.",
+      "Ran service calls alone as a full technician at 17, and trained the new techs.",
+      "Industrial pneumatics and hydraulics for airports, hospitals, dental and plastic surgery offices, body shops, Porsche, Mercedes and BMW restoration shops, California Acetylene, Culligan Water, and Richard Carpenter's car collection.",
+      "Commission sales on top of service. Outsold every rep the company had had.",
     ],
   },
   {
@@ -123,26 +124,33 @@ export const rungs: Rung[] = [
     no: "104",
     contacts: [
       { label: "Panels", ref: "103" },
+      { label: "Relay logic" },
       { label: "3-phase" },
-      { label: "HVACR" },
     ],
     coil: { label: "Field", ref: "105" },
     role: "Manufacturing electrician & HVACR service technician",
     where: "Refrigeration Technology Inc. · Middletown, CA",
     when: "2022",
     points: [
-      "Built and wired three-phase refrigeration equipment and controls for wineries.",
-      "Emergency service calls on chillers the shop had built, with the winery's product on the line.",
+      "Built and wired three-phase refrigeration equipment and controls for wineries. Mostly relay logic, where A Compressor and IDD had been contactor circuits and PLCs.",
+      "Service contracts and emergency calls for wineries across Northern California and up into Oregon, at times with tens of millions of dollars of wine in the tanks.",
     ],
   },
   {
     no: "105",
-    contacts: [{ label: "Field", ref: "104" }, { label: "Residential" }],
+    contacts: [
+      { label: "Field", ref: "104" },
+      { label: "Rough-in" },
+      { label: "Trim-out" },
+    ],
     coil: { label: "Wiring", ref: "106" },
-    role: "Electrical, custom homes",
+    role: "Electrician, custom homes",
     where: "Duncan Electric · Lakeport, CA",
     when: "",
-    points: ["Electrical on custom homes in Sea Ranch and Healdsburg."],
+    points: [
+      "All of the electrical, from bare studs to trim-out, on custom homes in Sea Ranch and Healdsburg.",
+      "These were some of the most expensive custom builds in Northern California.",
+    ],
   },
   {
     no: "106",
@@ -334,6 +342,12 @@ export const clientWork: Detail[] = [
     stack: "Next.js 16 · Motion · Cal.com",
     url: "https://doggmgmt.com",
     urlLabel: "doggmgmt.com",
+    img: {
+      src: "/work/dogg.webp",
+      alt: "DOGG studio home page",
+      w: 1600,
+      h: 1000,
+    },
   },
 ];
 
@@ -419,7 +433,7 @@ export const equipment: {
       },
       {
         tag: "EL-02",
-        item: "PLC and contactor control",
+        item: "Relay, contactor and PLC control",
         spec: "Panel building, ladder diagrams, fault-finding",
       },
       {

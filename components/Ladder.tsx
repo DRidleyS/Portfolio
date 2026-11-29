@@ -8,6 +8,19 @@ import { rungs } from "@/lib/content";
  * next rung, the way a control relay is cross-referenced on a real drawing.
  * Scrolling yellow-lines each rung, as you would when checking a circuit.
  */
+/**
+ * Newest job on the top rung. Rung numbers and cross-references are worked
+ * out here, so the data in lib/content.ts can stay in the order it happened.
+ */
+const display = [...rungs].reverse().map((r, i, all) => ({
+  ...r,
+  no: String(100 + i),
+  coil: { ...r.coil, ref: i === 0 ? r.coil.ref : String(100 + i - 1) },
+  contacts: r.contacts.map((c) =>
+    c.ref && i < all.length - 1 ? { ...c, ref: String(100 + i + 1) } : c,
+  ),
+}));
+
 export default function Ladder() {
   const root = useRef<HTMLDivElement>(null);
 
@@ -39,7 +52,7 @@ export default function Ladder() {
         </div>
       </div>
       <ol>
-        {rungs.map((r) => (
+        {display.map((r) => (
           <li className="rung" key={r.no}>
             <span className="rung__no" aria-hidden>
               {r.no}
