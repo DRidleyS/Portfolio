@@ -19,7 +19,7 @@ export const greeting =
   "Hey there boss, here's that as-built you asked for. I have plenty of copies of it, so feel free to draw all over it if there's anything you want to make note of on there.";
 
 export const generalNotes = [
-  "Whatever, wherever, whenever, I don't stop building.",
+  "My dad started me on electronics and engineering concepts early.",
   "Seven years in the field first: control panels, winery chillers, custom homes, solar and battery storage.",
   "Software professionally since 2025. Five client sites in production and a multiplayer game in alpha.",
   "Drawings are as-built.",
