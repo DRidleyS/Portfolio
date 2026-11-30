@@ -825,7 +825,7 @@ a.yl {
   top: 50%;
   height: 13px;
   margin-top: -6.5px;
-  background: var(--hl);
+  background: var(--rung-hl, var(--hl));
   mix-blend-mode: multiply;
   transform: scaleX(0);
   transform-origin: left;
@@ -902,7 +902,33 @@ a.yl {
   transition: background 0.3s 0.95s;
 }
 .rung.is-live .coil__sym {
-  background: var(--hl);
+  background: var(--rung-hl, var(--hl));
+}
+
+/* a different highlighter for every rung; the box of nine repeats after that */
+.rung:nth-child(9n + 2) {
+  --rung-hl: #ff8fd0;
+}
+.rung:nth-child(9n + 3) {
+  --rung-hl: #6fe85a;
+}
+.rung:nth-child(9n + 4) {
+  --rung-hl: #ffa53a;
+}
+.rung:nth-child(9n + 5) {
+  --rung-hl: #6ccbff;
+}
+.rung:nth-child(9n + 6) {
+  --rung-hl: #c9a2ff;
+}
+.rung:nth-child(9n + 7) {
+  --rung-hl: #c4f02e;
+}
+.rung:nth-child(9n + 8) {
+  --rung-hl: #ff8a78;
+}
+.rung:nth-child(9n + 9) {
+  --rung-hl: #4fe6cf;
 }
 .coil__label {
   font-weight: 700;
@@ -1237,6 +1263,11 @@ a.yl {
   font-family: var(--f-mono);
   font-size: 13px;
   padding: 4px 0 2px;
+}
+.rfi__captcha {
+  /* holds the widget's height so the form does not jump when it loads */
+  min-height: 78px;
+  margin-top: 5px;
 }
 .rfi__send {
   display: flex;
