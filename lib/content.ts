@@ -15,6 +15,9 @@ export const sheets = [
   { id: "q-501", no: "Q-501", nav: "Contact" },
 ] as const;
 
+export const greeting =
+  "Hey there boss, here's that as-built you asked for. I have plenty of copies of it, so feel free to draw all over it if there's anything you want to make note of on there.";
+
 export const generalNotes = [
   "Whatever, wherever, whenever, I don't stop building.",
   "Seven years in the field first: control panels, winery chillers, custom homes, solar and battery storage.",

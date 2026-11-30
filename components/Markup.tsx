@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const SKIP = "a, button, input, textarea, select, label, .tb, .frame__scroll";
+const SKIP =
+  "a, button, input, textarea, select, label, .tb, .frame__scroll, .greeter";
 
 function pathFrom(pts: number[][]) {
   if (pts.length === 1) {

@@ -1871,3 +1871,122 @@ button {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Greeter: the hand who delivers the set. He stands on the bottom
+   sheet border, under the frame and over the drawing.
+   ------------------------------------------------------------------ */
+
+@keyframes walk-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.greeter {
+  position: fixed;
+  right: calc(var(--frame) + var(--tb) + 14px);
+  bottom: calc(var(--frame) + var(--w-object));
+  z-index: 30;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 16px;
+  pointer-events: none;
+}
+.greeter__worker {
+  flex: none;
+  width: 96px;
+  height: auto;
+  pointer-events: auto;
+  animation: walk-in 0.5s 1.5s cubic-bezier(0.3, 0, 0.1, 1) both;
+}
+.greeter__note {
+  position: relative;
+  max-width: 430px;
+  margin-bottom: 14px;
+  padding: 10px 34px 12px 14px;
+  border: var(--w-medium) solid var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.35;
+  pointer-events: auto;
+  transform-origin: right center;
+  animation: note-in 0.3s 2s cubic-bezier(0.3, 0, 0.1, 1) both;
+}
+.greeter__note::before {
+  /* tail, pointing at the speaker */
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  background: var(--paper);
+  border-top: var(--w-medium) solid var(--ink);
+  border-right: var(--w-medium) solid var(--ink);
+  transform: rotate(45deg);
+}
+.greeter__note .tag {
+  display: block;
+  margin-bottom: 4px;
+}
+.greeter__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.greeter__close:hover {
+  background: var(--hl);
+}
+@media (max-width: 860px) {
+  .greeter {
+    left: calc(var(--frame) + 10px);
+    right: calc(var(--frame) + 10px);
+    bottom: calc(var(--frame) + var(--tbh));
+    gap: 12px;
+  }
+  .greeter__worker {
+    width: 68px;
+  }
+  .greeter__note {
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+  .greeter__note::before {
+    top: auto;
+    bottom: 62px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .greeter__worker,
+  .greeter__note {
+    animation: none;
+  }
+}
+@media print {
+  .greeter {
+    display: none;
+  }
+}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Frame from "@/components/Frame";
+import Greeter from "@/components/Greeter";
 import Ladder from "@/components/Ladder";
 import Rfi from "@/components/Rfi";
 import { ArrowDown, ArrowRight, FileText, Send } from "lucide-react";
@@ -133,6 +134,7 @@ export default function Page() {
   return (
     <>
       <Frame issued={issued} />
+      <Greeter />
       <main className="set">
         {/* ------------------------------------------------ G-001 */}
         <section className="sheet cover" id="g-001" aria-label="Cover sheet">
